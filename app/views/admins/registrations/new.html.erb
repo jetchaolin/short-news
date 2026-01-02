@@ -1,38 +1,33 @@
-<div class="min-w-full text-center">
-  <h2 class="mb-5 text-5xl font-bold text-sky-400"><%= I18n.t('common.register') %></h2>
-
+<div class="min-w-full mt-40 text-center">
+  <%# <h2 class="mb-5 text-5xl font-bold text-rose-400"><%= I18n.t('common.register') %></h2>
   <div class="flex justify-center w-full">
-    <ul class="w-1/2 text-sky-400 font-bold text-3xl ">
+    <ul class="w-1/2 text-rose-400 font-bold text-xl ">
       <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
-  
-      <li class=""><%= render "admins/shared/error_messages", resource: resource %></li>
-
-      <li class=""><%= f.label :email, I18n.t('common.email') %></li>
-      <li class="w-full text-sky-950 selection:bg-sky-950 selection:text-sky-400 pb-5 pt-2">
-        <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "input w-96" %>
-      </li>
-
-      <li class="text-xl">
-        <%= f.label :password, I18n.t('common.password') %>
-        <% if @minimum_password_length %>
-        <em>(<%= @minimum_password_length %> <%= I18n.t('common.characters_minimum') %>)</em>
-        <% end %></li>
-      <li class="w-full text-sky-950 selection:bg-sky-950 selection:text-sky-400 pb-5 pt-2">
-        <%= f.password_field :password, autocomplete: "new-password", class: "input w-96" %>
-      </li>
-
-      <li class="text-xl"><%= f.label :password_confirmation, I18n.t('common.password_confirmation') %></li>
-      <li class="w-full text-sky-950 selection:bg-sky-950 selection:text-sky-400 pb-5 pt-2">
-        <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "input w-96" %>
-      </li>
-
-      <div class="actions text-sky-400">
-        <%= f.submit I18n.t('common.register'), class: "mb-4 h-16 text-4xl font-bold" %>
+        <li class=""><%= render "admins/shared/error_messages", resource: resource %></li>
+        <li class="absolute left-[870px] top-[265px] border-neutral-100 bg-neutral-100 px-1 text-xs"><%= f.label :email, I18n.t('common.email') %></li>
+        <li class="w-full text-rose-950 selection:bg-rose-950 selection:text-rose-400 pb-5 pt-2">
+          <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "input w-96" %>
+        </li>
+        <li class="text-xl absolute left-[870px] top-[335px] border-neutral-100 bg-neutral-100 px-1 text-xs">
+          <%= f.label :password, I18n.t('common.password') %><%='' %>
+          <% if !@minimum_password_length %>
+            <em>(<%= @minimum_password_length %> <%= I18n.t('common.characters_minimum') %>)</em>
+          <% end %></li>
+        <li class="w-full text-rose-950 selection:bg-rose-950 selection:text-rose-400 pb-5 pt-2">
+          <%= f.password_field :password, autocomplete: "new-password", class: "input w-96" %>
+        </li>
+        <li class="text-xl absolute left-[870px] top-[406px] border-neutral-100 bg-neutral-100 px-1 text-xs"><%= f.label :password_confirmation, I18n.t('common.password_confirmation') %>
+          <% if @minimum_password_length %>
+          <% end %></li>
+        <li class="w-full text-rose-950 selection:bg-rose-950 selection:text-rose-400 pb-5 pt-2">
+          <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "input w-96" %>
+        </li>
+        <div class="actions bg-rose-500 text-neutral-50 border rounded-lg w-[152px] h-16 m-auto pt-0 mb-5 mt-2 hover:bg-rose-400">
+          <%= f.submit I18n.t('common.register'), class: "mb-4 h-16 text-2xl font-bold" %>
+        </div>
+      <% end %>
+      <div class="block px-32 text-lg text-rose-800">
+        <%= render "admins/shared/links" %>
       </div>
-    <% end %>
-
-    <div class="block px-32 text-1xl text-sky-800">
-          <%= render "admins/shared/links" %>
     </div>
   </div>
-</div>

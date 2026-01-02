@@ -4,12 +4,23 @@
 
 @layer components {
   .input {
-    @apply bg-sky-400 border border-sky-400 text-gray-900 text-sm rounded-lg 
-    focus:ring-blue-500 focus:border-blue-500 p-2.5 dark:bg-sky-950 dark:border-sky-800 
-    dark:placeholder-sky-800 dark:text-white dark:focus:ring-sky-950 dark:focus:border-sky-950;
+    @apply bg-neutral-100 border border-rose-400 text-gray-900 text-sm rounded-lg 
+    focus:ring-rose-500 focus:border-rose-500 p-2.5 dark:bg-neutral-100 dark:border-neutral-800 
+    dark:placeholder-rose-800 dark:text-gray-900 dark:focus:ring-rose-900 dark:focus:border-rose-900;
   }
 
   .form-li {
-    @apply w-full text-sky-950 text-2xl font-bold selection:bg-sky-950 selection:text-sky-400 pb-5 pt-2;
+    @apply w-full text-rose-950 text-2xl font-bold selection:bg-rose-950 selection:text-rose-400 pb-5 pt-2;
   }
 }
+
+@layer utilities {
+  input:-webkit-autofill,
+  textarea:-webkit-autofill,
+  select:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px #F5F5F5) inset;
+    -webkit-text-fill-color: #E82950;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+}
+

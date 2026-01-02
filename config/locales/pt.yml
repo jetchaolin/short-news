@@ -14,7 +14,7 @@ pt:
     created_at: "Criado em"
     password: "Senha"
     password_new: "Nova senha"
-    password_confirmation: "Confirmar senha"
+    password_confirmation: "Confirmar"
     password_forgot: "Esqueci minha senha"
     edit: "Editar"
     delete: "Deletar"

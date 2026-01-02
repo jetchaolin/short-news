@@ -1,17 +1,17 @@
-<div class="px-5 bg-slate-950">  
+<div class="px-5 bg-white rounded-md border-2 border-opacity-100 border-white">  
   <div class="border-b-2 border-dotted border-y-gray-50 border-opacity-30 p-2 pb-5" <%= id="article-#{article.id}" %>>
     <div class="pt-5 min-h-24">
       <% if local_assigns[:full] %>
-        <h2 class="text-4xl font-bold text-sky-400">
+        <h2 class="text-4xl font-bold text-neutral-700">
           <%= link_to "#{article.title}", article_path(article) %>
         </h2>
       <% else %>
-        <h2 class="text-2xl font-bold text-sky-400">
+        <h2 class="text-2xl font-bold text-rose-700">
           <%= link_to (truncate "#{article.title}", length: 40), article_path(article) %>
         </h2>
       <% end %>
     </div>
-    <p class="text-gray-600">
+    <p class="text-neutral-700">
       <% if local_assigns[:full] %>        
         <% if article.author %>
           <%= "By " + article.author %>
@@ -27,11 +27,11 @@
     </p>
     <div class="pt-5">
       <% if local_assigns[:full] %>
-        <span class="text-gray-400">
+        <span class="text-gray-800">
           <%= simple_format article.body %>
         </span>
       <% else %>
-        <span class="text-gray-400">
+        <span class="text-gray-800">
           <%= truncate article.body, length: 40 %>
         </span>
         <p class="text-gray-400"><%= "Article: " + article.id.to_s %></p>
@@ -39,10 +39,10 @@
     </div>
     <% if current_admin || article.author == current_user&.username %>
       <div class="pt-5">
-        <button id="edit-article" class="text-sky-400">
+        <button id="edit-article" class="text-neutral-900">
           <%= link_to I18n.t('common.edit'), edit_article_path(article) %>  
         </button>
-        <button id="delete-article" class="text-sky-400">
+        <button id="delete-article" class="text-rose-500">
           <%= link_to I18n.t('common.delete'), article, data: { turbo_method: :delete, turbo_confirm: 'Are you sure?' } %>
         </button>
       </div>
