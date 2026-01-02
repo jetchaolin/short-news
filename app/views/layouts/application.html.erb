@@ -10,35 +10,56 @@
     <link rel="manifest" href="/manifest.json">
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=search"
+    />
     <link rel="apple-touch-icon" href="/icon.png">
     <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
-  <body class="h-screen flex bg-slate-950 ">
+  <body class="h-screen flex bg-neutral-100">
     <div class="w-full">
-      <nav class="flex items-center justify-between text-6xl font-bold py-5 px-5 bg-gradient-to-r from-sky-950 to-transparent text-sky-400">
-        <h1>
+      <nav
+        class="
+          flex items-center justify-between text-3xl font-bold py-3 px-5 bg-gradient-to-t
+          from-rose-600 to-rose-500 text-rose-400
+        "
+      >
+        <h1 class="text-rose-100 mr-80">
           <%= link_to "Short News", articles_path %>
         </h1>
         <%# search %>
-        <div class="text-2xl">
+        <div class="text-xl text-rose-200">
           <form action="articles" method="GET">
-            <input type="search" name="search" class="h-10 w-96 rounded-3xl bg-slate-800 px-5 text-sky-400 focus:outline-sky-400" placeholder=<%= I18n.t('layouts.application.search_placeholder') %>>
-            <button type="submit" class=""><%= I18n.t('layouts.application.search') %></button>
+            <input
+              type="search"
+              name="search"
+              class="
+                h-10 w-96 rounded-3xl bg-rose-800 px-5 text-rose-400 focus:outline-rose-400
+              "
+              placeholder="<%= I18n.t('layouts.application.search_placeholder') %>"
+            >
+            <button type="submit" class=""><span class="material-symbols-outlined">
+                search
+              </span></button>
           </form>
         </div>
-        <spam class="text-2xl">
-          <%= link_to("#{I18n.locale == :en ? "PT" : "EN"}", "#{request.fullpath[0..-3]}#{I18n.locale == :en ? "pt" : "en"}") %>
+        <spam class="text-lg text-rose-100">
+          <%= link_to(
+            "#{I18n.locale == :en ? "PT" : "EN"}",
+            "#{request.fullpath[0..-3]}#{I18n.locale == :en ? "pt" : "en"}",
+          ) %>
         </spam>
-        <ul class="navbar-nav text-xl">
-          <%= render 'profile/manager' %>
+        <ul class="navbar-nav text-sm text-neutral-50">
+          <%= render "profile/manager" %>
         </ul>
       </nav>
       <div>
-        <p class="notice text-3xl text-sky-400"><%= notice %></p>
-        <p class="alert text-3xl text-sky-400"><%= alert %></p>
+        <p class="notice text-sm text-rose-400"><%= notice %></p>
+        <p class="alert text-sm text-rose-400"><%= alert %></p>
       </div>
-      <main class="container h-full w-full mx-48 mt-10 flex justify-center">
+      <main class="container h-full w-full m-auto mt-10 flex justify-center">
         <%= yield %>
       </main>
     </div>

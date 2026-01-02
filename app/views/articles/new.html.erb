@@ -1,38 +1,36 @@
 <div class="w-full h-full">
   <%= form_with(model: @article, local: true, class: "h-full") do |f| %>
-    <ul class=" text-sky-400 font-bold text-3xl">
-        <li class=""><%= f.label :title, I18n.t('common.title') %></li>
+    <ul class=" text-rose-400 font-bold text-3xl">
+        <li class="absolute left-[295px] top-[105px] border-neutral-100 bg-neutral-100 px-1 text-xs"><%= f.label :title, I18n.t('common.title') %></li>
         <li class="form-li">
           <%= 
             f.text_field :title, required: true, class: "input w-2/3" 
           %>
         </li>
-        <li><%= f.label :author, I18n.t('common.author') %></li>
+        <li class="absolute left-[295px] top-[175px] border-neutral-100 bg-neutral-100 px-1 text-xs"><%= f.label :author, I18n.t('common.author') %></li>
         <li class="form-li">
           <%= current_admin ? (f.text_field :author, class: "input w-2/5") : (f.text_field :author, value: current_user.username, readonly: true, class: "input w-2/5") %>
         </li>
-        <li><%= f.label :published_at, I18n.t('common.published_at') %></li>
+        <li class="absolute left-[295px] top-[247px] border-neutral-100 bg-neutral-100 px-1 text-xs"><%= f.label :published_at, I18n.t('common.published_at') %></li>
         <li class="form-li">
           <%= 
-            f.date_field :published_at, value: Date.today, required: true, class: "bg-sky-400 border border-sky-400 text-gray-900 text-sm rounded-lg 
-            focus:ring-blue-500 focus:border-blue-500 w-1/7 p-2.5 dark:bg-sky-950 dark:border-sky-800 
-            dark:placeholder-sky-800 dark:text-white dark:focus:ring-sky-950 dark:focus:border-sky-950" 
+            f.date_field :published_at, value: Date.today, required: true, class: "input" 
           %>
         </li>
-        <li><%= f.label :category, I18n.t('common.category') %></li>
+        <li class="absolute left-[295px] top-[318px] border-neutral-100 bg-neutral-100 px-1 text-xs"><%= f.label :category, I18n.t('common.category') %></li>
         <li class="form-li">
           <%= 
             select_tag 'article[category_id]', options_for_select(Category.all.pluck(:name, :id)), { required: true, class: 
             "input w-1/7" } 
           %>
         </li>
-        <li><%= f.label :body, I18n.t('common.body') %></li>
+        <li class="absolute left-[295px] top-[387px] border-neutral-100 bg-neutral-100 px-1 text-xs"><%= f.label :body, I18n.t('common.body') %></li>
         <li class="form-li">
           <%= 
             f.text_area :body, required: true, class: "input w-2/3 min-h-72" 
           %>
         </li>
-      <li><%= f.submit I18n.t('common.post'), class: "" %></li>
+      <li class="actions bg-rose-500 text-neutral-50 border rounded-lg w-[152px] h-16 pt-3 pl-9 mb-5 mt-2 hover:bg-rose-400"><%= f.submit I18n.t('common.post'), class: "" %></li>
     </ul>
   <% end %>
 </div>

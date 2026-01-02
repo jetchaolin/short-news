@@ -1,6 +1,6 @@
 <div class="min-w-[1553px]">
-  <nav class="py-5 px-5">
-    <ul class="flex items-center justify-between text-2xl text-sky-600">
+  <nav class="py-lg px-5">
+    <ul class="flex items-center justify-between text-base text-neutral-800">
       <% Category.all.order(name: :asc).each do |category| %>
         <li>
           <%= link_to I18n.t("categories.#{category.name.downcase}"), category_articles_path(category) %>
@@ -8,9 +8,9 @@
       <% end %>
     </ul>
   </nav>
-  <div class="rounded-3xl bg-gradient-to-r from-sky-950 to-transparent">
-    <div class="flex pb-5 pt-5 justify-center ">
-      <h1 class="text-5xl font-bold text-sky-400">
+  <div class="rounded-3xl">
+    <div class="flex py-10 pt-5 justify-center ">
+      <h1 class="text-4xl font-bold text-neutral-800 py-5">
         <%= params[:search] ? "Results for: #{params[:search]}" : @category&.name ? I18n.t("categories.#{@category.name.downcase}") : I18n.t('articles.index.header') %>
       </h1>
     </div>
